@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://ciqukwsb0jc7o"]
+
+[ext_resource type="Script" uid="uid://bl7lgq4gk1l2y" path="res://scripts/demo_room.gd" id="1_b6lfb"]
+[ext_resource type="Script" uid="uid://c28n24i80pdgn" path="res://scripts/interactable.gd" id="2_4lv1x"]
+[ext_resource type="PackedScene" uid="uid://5xrxwa8ufot1" path="res://scenes/player.tscn" id="3_t46aa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0j1n"]
+size = Vector2(672, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwoxm"]
+size = Vector2(672, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wsmk7"]
+size = Vector2(16, 376)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4h7nk"]
+size = Vector2(16, 376)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stxha"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nanj0"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_68u20"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b6eqp"]
+size = Vector2(56, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycdhq"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ly85f"]
+size = Vector2(56, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3r58v"]
+size = Vector2(16, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ij1cy"]
+size = Vector2(56, 112)
+
+[node name="DemoRoom" type="Node2D" unique_id=655537421]
+script = ExtResource("1_b6lfb")
+
+[node name="Floor" type="ColorRect" parent="." unique_id=2038997159]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.18, 0.15, 0.13, 1)
+
+[node name="WallTop" type="StaticBody2D" parent="." unique_id=1851975960]
+position = Vector2(320, -8)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop" unique_id=1822130478]
+shape = SubResource("RectangleShape2D_d0j1n")
+
+[node name="Visual" type="ColorRect" parent="WallTop" unique_id=1509039064]
+offset_left = -336.0
+offset_top = -8.0
+offset_right = 336.0
+offset_bottom = 8.0
+color = Color(0.35, 0.3, 0.28, 1)
+
+[node name="WallBottom" type="StaticBody2D" parent="." unique_id=27261922]
+position = Vector2(320, 368)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom" unique_id=744563066]
+shape = SubResource("RectangleShape2D_wwoxm")
+
+[node name="Visual" type="ColorRect" parent="WallBottom" unique_id=2135495808]
+offset_left = -336.0
+offset_top = -8.0
+offset_right = 336.0
+offset_bottom = 8.0
+color = Color(0.35, 0.3, 0.28, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="." unique_id=1515450620]
+position = Vector2(-8, 180)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft" unique_id=126659328]
+shape = SubResource("RectangleShape2D_wsmk7")
+
+[node name="Visual" type="ColorRect" parent="WallLeft" unique_id=130248420]
+offset_left = -8.0
+offset_top = -188.0
+offset_right = 8.0
+offset_bottom = 188.0
+color = Color(0.35, 0.3, 0.28, 1)
+
+[node name="WallRight" type="StaticBody2D" parent="." unique_id=1690304040]
+position = Vector2(648, 180)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight" unique_id=904030745]
+shape = SubResource("RectangleShape2D_4h7nk")
+
+[node name="Visual" type="ColorRect" parent="WallRight" unique_id=1122347367]
+offset_left = -8.0
+offset_top = -188.0
+offset_right = 8.0
+offset_bottom = 188.0
+color = Color(0.35, 0.3, 0.28, 1)
+
+[node name="Table" type="StaticBody2D" parent="." unique_id=530297610]
+position = Vector2(160, 80)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table" unique_id=1940141224]
+shape = SubResource("RectangleShape2D_stxha")
+
+[node name="Visual" type="ColorRect" parent="Table" unique_id=1851218312]
+offset_left = -32.0
+offset_top = -16.0
+offset_right = 32.0
+offset_bottom = 16.0
+color = Color(0.45, 0.3, 0.15, 1)
+
+[node name="Interactable" type="Area2D" parent="Table" unique_id=153453262]
+script = ExtResource("2_4lv1x")
+prompt = "Recoger cerbatana"
+one_shot = true
+give_item = "cerbatana"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Interactable" unique_id=341100951]
+shape = SubResource("RectangleShape2D_nanj0")
+
+[node name="Chalice" type="StaticBody2D" parent="." unique_id=840842425]
+position = Vector2(320, 60)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chalice" unique_id=2099626969]
+shape = SubResource("RectangleShape2D_68u20")
+
+[node name="Visual" type="ColorRect" parent="Chalice" unique_id=396318920]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(0.95, 0.5, 0.1, 1)
+
+[node name="Interactable" type="Area2D" parent="Chalice" unique_id=223559542]
+script = ExtResource("2_4lv1x")
+prompt = "Tomar fuego del cáliz"
+one_shot = true
+give_item = "dardo_fuego"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chalice/Interactable" unique_id=2044690920]
+shape = SubResource("RectangleShape2D_b6eqp")
+
+[node name="Diablito" type="StaticBody2D" parent="." unique_id=1391333913]
+position = Vector2(500, 100)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Diablito" unique_id=132497540]
+shape = SubResource("RectangleShape2D_ycdhq")
+
+[node name="Visual" type="ColorRect" parent="Diablito" unique_id=1445646416]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(0.8, 0.1, 0.1, 1)
+
+[node name="Interactable" type="Area2D" parent="Diablito" unique_id=1642680880]
+script = ExtResource("2_4lv1x")
+prompt = "Atacar al diablito"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Diablito/Interactable" unique_id=11023257]
+shape = SubResource("RectangleShape2D_ly85f")
+
+[node name="WoodBarrier" type="StaticBody2D" parent="." unique_id=1328693467]
+position = Vector2(480, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WoodBarrier" unique_id=1672612168]
+shape = SubResource("RectangleShape2D_3r58v")
+
+[node name="Visual" type="ColorRect" parent="WoodBarrier" unique_id=1357701733]
+offset_left = -8.0
+offset_top = -40.0
+offset_right = 8.0
+offset_bottom = 40.0
+color = Color(0.55, 0.4, 0.2, 1)
+
+[node name="Interactable" type="Area2D" parent="WoodBarrier" unique_id=2051825483 node_paths=PackedStringArray("node_to_free")]
+script = ExtResource("2_4lv1x")
+prompt = "Quemar los tablones"
+required_item = "dardo_fuego"
+locked_message = "Necesitas fuego para quemar esto."
+node_to_free = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WoodBarrier/Interactable" unique_id=997218290]
+shape = SubResource("RectangleShape2D_ij1cy")
+
+[node name="Player" parent="." unique_id=303909892 instance=ExtResource("3_t46aa")]
+position = Vector2(320, 300)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2000270743]
+
+[node name="Info" type="Label" parent="HUD" unique_id=2065912755]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 12.0
+offset_bottom = 8.0
+text = "WASD: mover | E: interactuar"
+
+[connection signal="interacted" from="Diablito/Interactable" to="." method="_on_devil_interacted"]
